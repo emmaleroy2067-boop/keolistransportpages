@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEOLIS — Recommandation digitale</title>
+<meta name="description" content="Landing page stratégique KEOLIS — accompagnement communication digitale, mars 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f7f4ee;
+  --black:#0f0f0f;
+  --text:#202020;
+  --muted:#706b66;
+  --orange:#ff5a1f;
+  --line:rgba(15,15,15,.12);
+  --card:rgba(255,255,255,.70);
+  --radius:28px;
+  --shadow:0 28px 80px rgba(14,14,14,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  font-family:"Lato",system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 12%,rgba(255,90,31,.15),transparent 27%),
+    radial-gradient(circle at 90% 25%,rgba(255,90,31,.09),transparent 24%),
+    linear-gradient(180deg,#fbf8f2 0%,#f6f2ea 48%,#fbf8f2 100%);
+  overflow-x:hidden;
+}
+h1,h2,h3,.metric strong,.price strong,.step-number{font-family:"Sora",sans-serif}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23noise)' opacity='.16'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.cursor-glow{
+  position:fixed;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.16),transparent 62%);
+  pointer-events:none;transform:translate(-50%,-50%);z-index:0;opacity:.75;
+}
+.floating-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.5;z-index:0}
+.orb-1{width:240px;height:240px;background:radial-gradient(circle,rgba(255,90,31,.22),transparent 70%);top:14%;left:-80px}
+.orb-2{width:320px;height:320px;background:radial-gradient(circle,rgba(255,90,31,.12),transparent 72%);top:48%;right:-120px}
+.orb-3{width:180px;height:180px;background:radial-gradient(circle,rgba(255,90,31,.18),transparent 70%);bottom:8%;left:12%}
+.container{width:min(1180px,calc(100% - 48px));margin:0 auto;position:relative;z-index:2}
+nav{
+  position:absolute;top:28px;left:50%;transform:translateX(-50%);
+  width:min(1180px,calc(100% - 48px));display:flex;justify-content:space-between;align-items:center;z-index:50;
+}
+.logo-text{font-family:"Sora";font-size:34px;font-weight:800;letter-spacing:-.07em;color:var(--black)}
+.logo-text span{color:var(--orange)}
+.nav-links{
+  display:flex;gap:22px;align-items:center;padding:14px 18px;border-radius:999px;
+  background:rgba(255,255,255,.56);border:1px solid rgba(14,14,14,.08);
+  backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(14,14,14,.05);
+}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:800;font-size:13px}
+header{min-height:100vh;display:grid;align-items:center;padding:150px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:end}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;width:fit-content;padding:9px 13px;border:1px solid var(--line);
+  border-radius:999px;font-size:12px;font-weight:900;color:var(--black);
+  background:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.08em;
+}
+.pill::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--orange);box-shadow:0 0 0 5px rgba(255,90,31,.12)}
+h1{margin-top:26px;font-size:clamp(48px,7.4vw,98px);line-height:.9;letter-spacing:-.08em;color:var(--black)}
+.accent{color:var(--orange)}
+.hero-text{max-width:760px;margin-top:30px;font-size:clamp(18px,2vw,23px);line-height:1.38;letter-spacing:-.03em;color:#36332f}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{
+  border:1px solid var(--black);color:white;background:var(--black);padding:15px 20px;border-radius:999px;
+  font-size:14px;font-weight:900;text-decoration:none;display:inline-flex;transition:transform .25s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{color:var(--black);background:transparent}
+.hero-panel,.card,.strategy-card,.price-card,.source-block{
+  border:1px solid var(--line);background:rgba(255,255,255,.68);backdrop-filter:blur(16px);
+  border-radius:var(--radius);box-shadow:0 20px 70px rgba(14,14,14,.05);
+}
+.hero-panel{padding:26px;overflow:hidden;position:relative}
+.hero-panel::before{
+  content:"";position:absolute;width:340px;height:340px;right:-120px;top:-120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.20),transparent 68%);
+}
+.metric{padding:22px 0;border-bottom:1px solid var(--line);position:relative;z-index:1}
+.metric:last-child{border-bottom:none;padding-bottom:0}
+.metric strong{display:block;font-size:42px;line-height:.95;letter-spacing:-.06em}
+.metric span{display:block;margin-top:8px;color:var(--muted);font-weight:700;line-height:1.45}
+section{padding:105px 0}
+.section-head{display:grid;grid-template-columns:.62fr 1.38fr;gap:42px;align-items:start;margin-bottom:42px}
+.kicker{color:var(--orange);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:clamp(38px,5vw,78px);line-height:.92;letter-spacing:-.07em;color:var(--black)}
+.lead{margin-top:22px;max-width:900px;font-size:clamp(18px,2vw,24px);line-height:1.38;letter-spacing:-.03em;color:#36332f}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+.card,.strategy-card,.price-card{padding:28px;position:relative;overflow:hidden}
+.card small,.strategy-card small,.price-card small{
+  display:block;color:var(--orange);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;
+}
+.card h3,.strategy-card h3,.price-card h3{margin-top:16px;font-size:30px;line-height:1;letter-spacing:-.055em}
+.card p,.strategy-card p,.price-card p{margin-top:16px;line-height:1.5;font-weight:700;color:var(--muted)}
+.dark{background:var(--black)!important;color:white!important}
+.dark h3,.dark h2{color:white!important}
+.dark p,.dark li{color:rgba(255,255,255,.72)!important}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.stat-card{
+  border:1px solid var(--line);background:rgba(255,255,255,.68);backdrop-filter:blur(16px);
+  border-radius:var(--radius);box-shadow:0 20px 70px rgba(14,14,14,.05);
+  padding:30px;position:relative;overflow:hidden;
+}
+.stat-card::after{
+  content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.18),transparent 70%);
+}
+.stat-card strong{font-family:"Sora";font-size:clamp(54px,8vw,96px);line-height:.85;letter-spacing:-.08em;color:var(--black);position:relative;z-index:1}
+.stat-card span{display:block;margin-top:18px;color:var(--muted);font-weight:800;line-height:1.45;position:relative;z-index:1}
+.flow{
+  margin-top:34px;padding:36px;border-radius:36px;background:var(--black);color:white;overflow:hidden;position:relative;
+}
+.flow::after{
+  content:"";position:absolute;width:360px;height:360px;right:-120px;top:-120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.46),transparent 68%);
+}
+.flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative;z-index:1}
+.flow-item{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;min-height:190px}
+.flow-item span{color:var(--orange);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
+.flow-item strong{display:block;margin-top:14px;font-family:"Sora";font-size:25px;line-height:.98;letter-spacing:-.055em}
+.flow-item p{margin-top:14px;color:rgba(255,255,255,.72);line-height:1.5;font-weight:700}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.timeline-card{
+  border:1px solid var(--line);background:rgba(255,255,255,.68);backdrop-filter:blur(16px);
+  border-radius:var(--radius);padding:28px;box-shadow:0 20px 70px rgba(14,14,14,.05);
+}
+.step-number{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--black);color:white;font-size:14px;font-weight:800}
+.timeline-card h3{margin-top:20px;font-size:28px;letter-spacing:-.055em;line-height:.95}
+.timeline-card p{margin-top:14px;color:var(--muted);line-height:1.45;font-weight:750}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.project-card{
+  border:1px solid var(--line);background:rgba(255,255,255,.68);backdrop-filter:blur(16px);
+  border-radius:calc(var(--radius) + 6px);box-shadow:0 20px 70px rgba(14,14,14,.05);
+  padding:34px;
+}
+.project-card ul{list-style:none;display:grid;gap:13px;margin-top:22px}
+.project-card li{position:relative;padding-left:16px;color:var(--muted);font-weight:750;line-height:1.4}
+.project-card li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--orange);border-radius:999px}
+.pricing{display:grid;grid-template-columns:1fr .6fr;gap:18px;margin-top:34px;align-items:stretch}
+.price-card.total{background:var(--black);color:white;display:flex;flex-direction:column;justify-content:center}
+.price strong{display:block;font-size:clamp(58px,8vw,96px);line-height:.85;letter-spacing:-.08em;color:white}
+.price span{display:block;margin-top:12px;color:rgba(255,255,255,.72);font-weight:900}
+.budget-line{
+  display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);
+  color:var(--muted);font-weight:800;line-height:1.35;
+}
+.budget-line:last-child{border-bottom:none}
+.budget-line b{color:var(--black)}
+.final-card{
+  border-radius:42px;background:var(--black);color:white;padding:clamp(34px,7vw,76px);position:relative;overflow:hidden;
+}
+.final-card::before{
+  content:"";position:absolute;right:-170px;top:-160px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.45),transparent 66%);
+}
+.final-card h2{color:white;position:relative;z-index:1}
+.final-card p{position:relative;z-index:1;margin-top:26px;max-width:820px;font-size:21px;line-height:1.45;color:rgba(255,255,255,.72);font-weight:700}
+footer{padding:32px 0 60px;color:var(--muted);font-size:13px;font-weight:700}
+.parallax-card,.parallax-flow,.parallax-soft{will-change:transform}
+.parallax-card{transition:transform .25s ease-out,box-shadow .25s ease-out}
+.parallax-card:hover{box-shadow:0 30px 90px rgba(14,14,14,.10)}
+@media(max-width:980px){
+  .hero-grid,.section-head,.grid-2,.project-grid,.pricing{grid-template-columns:1fr}
+  .grid-3,.stats-grid,.timeline,.flow-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  .container,nav{width:min(100% - 28px,1180px)}
+  header{padding-top:128px}
+  h1{font-size:46px;line-height:.94}
+  section{padding:72px 0}
+  .grid-3,.stats-grid,.timeline,.flow-grid{grid-template-columns:1fr}
+  .logo-text{font-size:28px}
+  .flow,.project-card{padding:26px}
+  .budget-line{flex-direction:column}
+}
+
+/* Sections refonte / optimisation site internet */
+.website-flow-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+  position:relative;
+  z-index:1;
+}
+
+.website-flow-item{
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;
+  padding:22px;
+  min-height:165px;
+}
+
+.website-flow-item span{
+  color:var(--orange);
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.website-flow-item strong{
+  display:block;
+  margin-top:14px;
+  font-family:"Sora";
+  font-size:22px;
+  line-height:.98;
+  letter-spacing:-.055em;
+}
+
+.website-flow-item p{
+  margin-top:13px;
+  color:rgba(255,255,255,.72);
+  line-height:1.45;
+  font-weight:700;
+  font-size:14px;
+}
+
+.optimisation-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:34px;
+}
+
+.optimisation-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(16px);
+  border-radius:var(--radius);
+  box-shadow:0 20px 70px rgba(14,14,14,.05);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+.optimisation-card::after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:-90px;
+  top:-90px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.15),transparent 70%);
+}
+
+.optimisation-card small{
+  display:block;
+  color:var(--orange);
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  position:relative;
+  z-index:1;
+}
+
+.optimisation-card h3{
+  margin-top:16px;
+  font-size:30px;
+  line-height:1;
+  letter-spacing:-.055em;
+  position:relative;
+  z-index:1;
+}
+
+.optimisation-card p{
+  margin-top:16px;
+  line-height:1.5;
+  font-weight:700;
+  color:var(--muted);
+  position:relative;
+  z-index:1;
+}
+
+.progressive-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:34px;
+}
+
+.progressive-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(16px);
+  border-radius:calc(var(--radius) + 6px);
+  box-shadow:0 20px 70px rgba(14,14,14,.05);
+  padding:34px;
+}
+
+.progressive-card.dark{
+  background:var(--black);
+  color:white;
+}
+
+.progressive-card h3{
+  font-size:clamp(32px,4vw,52px);
+  line-height:.92;
+  letter-spacing:-.07em;
+}
+
+.progressive-card p{
+  margin-top:18px;
+  color:var(--muted);
+  line-height:1.48;
+  font-weight:700;
+}
+
+.progressive-card.dark p{
+  color:rgba(255,255,255,.72);
+}
+
+.progressive-card ul{
+  list-style:none;
+  display:grid;
+  gap:13px;
+  margin-top:22px;
+}
+
+.progressive-card li{
+  position:relative;
+  padding-left:16px;
+  color:var(--muted);
+  font-weight:750;
+  line-height:1.4;
+}
+
+.progressive-card.dark li{
+  color:rgba(255,255,255,.72);
+}
+
+.progressive-card li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:9px;
+  width:5px;
+  height:5px;
+  background:var(--orange);
+  border-radius:999px;
+}
+
+@media(max-width:980px){
+  .website-flow-grid,
+  .optimisation-grid,
+  .progressive-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:640px){
+  .website-flow-grid,
+  .optimisation-grid,
+  .progressive-grid{
+    grid-template-columns:1fr;
+  }
+
+  .website-flow-item,
+  .optimisation-card,
+  .progressive-card{
+    padding:24px;
+  }
+}
+
+
+/* Complément refonte site complète */
+.refonte-detail-grid,
+.seo-grid,
+.site-pricing-grid{
+  display:grid;
+  gap:18px;
+  margin-top:34px;
+}
+
+.refonte-detail-grid{
+  grid-template-columns:repeat(4,1fr);
+}
+
+.seo-grid{
+  grid-template-columns:1fr 1fr;
+}
+
+.site-pricing-grid{
+  grid-template-columns:1.15fr .85fr;
+}
+
+.detail-card,
+.seo-card,
+.site-price-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(16px);
+  border-radius:var(--radius);
+  box-shadow:0 20px 70px rgba(14,14,14,.05);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+.detail-card::after,
+.seo-card::after,
+.site-price-card::after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:-90px;
+  top:-90px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.14),transparent 70%);
+}
+
+.detail-card small,
+.seo-card small,
+.site-price-card small{
+  display:block;
+  color:var(--orange);
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  position:relative;
+  z-index:1;
+}
+
+.detail-card h3,
+.seo-card h3,
+.site-price-card h3{
+  margin-top:16px;
+  font-size:30px;
+  line-height:1;
+  letter-spacing:-.055em;
+  position:relative;
+  z-index:1;
+}
+
+.detail-card p,
+.seo-card p,
+.site-price-card p{
+  margin-top:16px;
+  line-height:1.5;
+  font-weight:700;
+  color:var(--muted);
+  position:relative;
+  z-index:1;
+}
+
+.site-price-card.dark{
+  background:var(--black);
+  color:white;
+}
+
+.site-price-card.dark h3,
+.site-price-card.dark b{
+  color:white;
+}
+
+.site-price-card.dark p,
+.site-price-card.dark span{
+  color:rgba(255,255,255,.72);
+}
+
+.site-price-line{
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-weight:800;
+  line-height:1.35;
+}
+
+.site-price-card.dark .site-price-line{
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+
+.site-price-line:last-child{
+  border-bottom:none;
+}
+
+.site-price-line b{
+  color:var(--black);
+  white-space:nowrap;
+}
+
+.strategy-note{
+  margin-top:26px;
+  border-radius:32px;
+  background:var(--black);
+  color:white;
+  padding:34px;
+  position:relative;
+  overflow:hidden;
+}
+
+.strategy-note::before{
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:-120px;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.45),transparent 66%);
+}
+
+.strategy-note h3{
+  position:relative;
+  z-index:1;
+  font-size:clamp(32px,4vw,54px);
+  line-height:.95;
+  letter-spacing:-.065em;
+  color:white;
+}
+
+.strategy-note p{
+  position:relative;
+  z-index:1;
+  margin-top:18px;
+  max-width:860px;
+  color:rgba(255,255,255,.74);
+  font-size:19px;
+  line-height:1.45;
+  font-weight:700;
+}
+
+@media(max-width:980px){
+  .refonte-detail-grid,
+  .seo-grid,
+  .site-pricing-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:640px){
+  .refonte-detail-grid,
+  .seo-grid,
+  .site-pricing-grid{
+    grid-template-columns:1fr;
+  }
+  .site-price-line{
+    flex-direction:column;
+  }
+}
+
+
+/* Offre site vitrine issue des slides 1 à 9 */
+.offer-hero-site{
+  margin-top:34px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:18px;
+  align-items:stretch;
+}
+
+.offer-price-big{
+  background:var(--black);
+  color:white;
+  border-radius:calc(var(--radius) + 8px);
+  padding:40px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 28px 80px rgba(14,14,14,.12);
+}
+
+.offer-price-big::after{
+  content:"";
+  position:absolute;
+  right:-140px;
+  top:-140px;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.55),transparent 68%);
+}
+
+.offer-price-big small{
+  position:relative;
+  z-index:1;
+  display:block;
+  color:var(--orange);
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.offer-price-big h3{
+  position:relative;
+  z-index:1;
+  margin-top:18px;
+  color:white;
+  font-size:clamp(42px,7vw,82px);
+  line-height:.85;
+  letter-spacing:-.08em;
+}
+
+.offer-price-big .price-site{
+  position:relative;
+  z-index:1;
+  display:block;
+  margin-top:24px;
+  font-family:"Sora";
+  font-size:clamp(54px,8vw,104px);
+  line-height:.82;
+  letter-spacing:-.08em;
+  color:white;
+}
+
+.offer-price-big .price-site span{
+  font-size:.28em;
+  letter-spacing:-.02em;
+}
+
+.offer-price-big p{
+  position:relative;
+  z-index:1;
+  margin-top:22px;
+  color:rgba(255,255,255,.72);
+  font-weight:800;
+  line-height:1.45;
+}
+
+.included-list{
+  display:grid;
+  gap:14px;
+}
+
+.included-item{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(16px);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:0 20px 70px rgba(14,14,14,.05);
+}
+
+.included-item small{
+  display:block;
+  color:var(--orange);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.included-item strong{
+  display:block;
+  margin-top:9px;
+  font-family:"Sora";
+  font-size:24px;
+  line-height:1;
+  letter-spacing:-.055em;
+}
+
+.included-item p{
+  margin-top:9px;
+  color:var(--muted);
+  line-height:1.4;
+  font-weight:750;
+}
+
+@media(max-width:980px){
+  .offer-hero-site{
+    grid-template-columns:1fr;
+  }
+}
+
+
+.logo-wrap{
+  display:flex;
+  align-items:center;
+}
+
+.top-logo{
+  width:220px;
+  height:auto;
+  object-fit:contain;
+  display:block;
+}
+
+@media(max-width:640px){
+  .top-logo{
+    width:170px;
+  }
+}
+
+
+.logo-wrap{
+  margin-bottom:42px !important;
+}
+
+@media(max-width:640px){
+  .logo-wrap{
+    margin-bottom:28px !important;
+  }
+}
+
+
+/* Respiration premium entre le logo et le bloc d'introduction du hero */
+header{
+  padding-top:230px !important;
+}
+
+header .pill{
+  margin-top:38px !important;
+}
+
+.logo-wrap{
+  margin-bottom:0 !important;
+}
+
+@media(max-width:980px){
+  header{
+    padding-top:210px !important;
+  }
+  header .pill{
+    margin-top:30px !important;
+  }
+}
+
+@media(max-width:640px){
+  header{
+    padding-top:190px !important;
+  }
+  header .pill{
+    margin-top:24px !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div class="grain"></div>
+<div class="floating-orb orb-1"></div>
+<div class="floating-orb orb-2"></div>
+<div class="floating-orb orb-3"></div>
+<div class="cursor-glow"></div>
+
+<nav>
+  
+<div class="logo-wrap">
+  <img src="https://res.cloudinary.com/dkvkihcss/image/upload/q_auto/f_auto/v1778523252/SIVOM_39_ofru36.png" 
+       alt="evelyne"
+       class="top-logo">
+</div>
+
+  <div class="nav-links">
+    <a href="#vision">Vision</a>
+    <a href="#google-ads">Google Ads</a>
+    <a href="#strategie">Stratégie</a>
+    <a href="#site-conversion">Site internet</a>
+    <a href="#hebergement-securite">Sécurité</a>
+    <a href="#seo-site">SEO</a>
+    <a href="#tracking">Tracking</a>
+    <a href="#budget">Budget</a>
+  </div>
+</nav>
+
+<header>
+  <div class="container hero-grid">
+    <div>
+      <div class="pill">Accompagnement en communication · </div>
+      <h1>Intéresser. Générer du <span class="accent">trafic qualifié</span>. Convertir.</h1>
+      <p class="hero-text">
+        Une recommandation digitale pensée pour positionner KEOLIS sur les recherches à forte intention, attirer des profils B2B et B2C qualifiés, puis transformer ce trafic en demandes concrètes grâce à un site plus clair, plus fluide et mieux suivi.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#strategie">Voir la stratégie →</a>
+        <a class="btn secondary" href="#budget">Voir le budget</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel reveal parallax-soft">
+      <div class="metric">
+        <strong>3 mois</strong>
+        <span>Une campagne Google Search avec option Display, construite pour générer du trafic qualifié.</span>
+      </div>
+      <div class="metric">
+        <strong>700</strong>
+        <span>Clics estimés par mois vers le site Internet de KEOLIS.</span>
+      </div>
+      <div class="metric">
+        <strong>2 600€ HT</strong>
+        <span>Budget total comprenant campagne, set-up, tracking et lecture des parcours de conversion.</span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+
+<section id="vision">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">01 — Vision stratégique</div>
+      <div>
+        <h2>Captez les recherches au moment où le besoin existe déjà.</h2>
+        <p class="lead">
+          Google Ads permet d’intervenir au moment le plus précieux : lorsqu’un utilisateur recherche une solution de transport, un car, un autocar, un devis, un rendez-vous ou un contact. L’enjeu n’est pas seulement d’être visible au bon moment, mais aussi de faire arriver ce trafic sur un site capable de rassurer, guider et générer une demande.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow reveal parallax-flow">
+      <div class="flow-grid">
+        <div class="flow-item"><span>01</span><strong>Intention</strong><p>L’utilisateur exprime déjà un besoin sur Google.</p></div>
+        <div class="flow-item"><span>02</span><strong>Visibilité</strong><p>KEOLIS apparaît dans les premiers résultats de recherche.</p></div>
+        <div class="flow-item"><span>03</span><strong>Trafic</strong><p>Les clics qualifiés sont dirigés vers le site Internet.</p></div>
+        <div class="flow-item"><span>04</span><strong>Action</strong><p>Le visiteur appelle, remplit un formulaire ou demande un rendez-vous.</p></div>
+        <div class="flow-item"><span>05</span><strong>Analyse</strong><p>Les conversions sont suivies pour optimiser la campagne.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="google-ads">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">02 — Google Ads</div>
+      <div>
+        <h2>Être présent dans les premiers résultats Google.</h2>
+        <p class="lead">
+          L’objectif : faire remonter votre site Internet dans les premiers résultats de recherche Google et transformer le trafic généré en conversions concrètes : demandes de devis, demandes de rendez-vous, appels et contacts qualifiés.
+        </p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card reveal parallax-card">
+        <strong>97%</strong>
+        <span>des consommateurs utilisent Internet pour rechercher une entreprise locale.</span>
+      </div>
+      <div class="stat-card reveal parallax-card">
+        <strong>72%</strong>
+        <span>des utilisateurs mobile sont des consommateurs de recherche locale.</span>
+      </div>
+      <div class="stat-card reveal parallax-card">
+        <strong>92%</strong>
+        <span>des recherches sur les moteurs de recherche sont effectuées sur Google.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avantages">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">03 — Les avantages</div>
+      <div>
+        <h2>Un levier pensé pour l’intention et la performance.</h2>
+        <p class="lead">
+          Google Ads permet de concentrer l’investissement sur les profils qui recherchent déjà vos services, avec une logique de paiement au clic et une optimisation progressive vers les actions qui comptent vraiment.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card reveal parallax-card">
+        <small>Ciblage</small>
+        <h3>Toucher une cible intentionniste</h3>
+        <p>Grâce à son ciblage précis, Google Ads affiche vos publicités auprès des personnes réellement intéressées par vos services.</p>
+      </article>
+      <article class="card reveal parallax-card dark">
+        <small>Performance</small>
+        <h3>Payer à la performance</h3>
+        <p>Contrairement à d’autres canaux, Google Ads vous fait payer au clic et non à l’impression : vous investissez dans l’action.</p>
+      </article>
+      <article class="card reveal parallax-card">
+        <small>Conversion</small>
+        <h3>Optimiser pour les demandes</h3>
+        <p>Le suivi des conversions permet à Google de mieux comprendre votre audience, à condition que le site facilite réellement la prise de contact.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="strategie">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">04 — Notre stratégie</div>
+      <div>
+        <h2>Une campagne Search structurée, mesurable et orientée conversion.</h2>
+        <p class="lead">
+          La recommandation concentre les forces sur Google Search pour positionner KEOLIS sur les requêtes utiles : cars, autocars, transport et recherches associées sur les Pyrénées-Orientales.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <article class="timeline-card reveal parallax-card">
+        <div class="step-number">01</div>
+        <h3>Google Search</h3>
+        <p>Être visible sur les mots-clés stratégiques pour capter les recherches actives.</p>
+      </article>
+      <article class="timeline-card reveal parallax-card">
+        <div class="step-number">02</div>
+        <h3>Ciblage B2B & B2C</h3>
+        <p>Toucher à la fois les professionnels et les particuliers selon les intentions de recherche.</p>
+      </article>
+      <article class="timeline-card reveal parallax-card">
+        <div class="step-number">03</div>
+        <h3>Zone 66</h3>
+        <p>Concentrer la diffusion sur les Pyrénées-Orientales pour renforcer la pertinence locale.</p>
+      </article>
+      <article class="timeline-card reveal parallax-card">
+        <div class="step-number">04</div>
+        <h3>700 clics / mois</h3>
+        <p>Estimation de trafic mensuel généré par la campagne vers le site KEOLIS.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gestion-projet">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">05 — Gestion de projet digital</div>
+      <div>
+        <h2>Nous ne pilotons pas seulement une campagne. Nous pilotons une stratégie.</h2>
+        <p class="lead">
+          La gestion de projet digital consiste à coordonner les actions, suivre les performances, ajuster les campagnes et traduire les résultats en décisions utiles. C’est ce qui transforme un levier média en véritable accompagnement business.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card reveal parallax-card dark">
+        <small>Suivi & pilotage</small>
+        <h3>Un cadre clair pour avancer.</h3>
+        <ul>
+          <li>Coordination des actions digitales.</li>
+          <li>Pilotage des campagnes Google Ads.</li>
+          <li>Suivi régulier des performances.</li>
+          <li>Optimisations continues selon les résultats.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal parallax-card">
+        <small>Lecture business</small>
+        <h3>Comprendre ce que la campagne génère vraiment.</h3>
+        <ul>
+          <li>Analyse des appels, formulaires et prises de contact.</li>
+          <li>Reporting lisible et orienté décision.</li>
+          <li>Ajustement des mots-clés et audiences.</li>
+          <li>Lecture des résultats au-delà des simples clics.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="site-conversion">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">05 — Création site internet</div>
+      <div>
+        <h2>Une solution site vitrine tout compris.</h2>
+        <p class="lead">
+          La recommandation site internet repose sur une offre concrète : un site vitrine 5 pages, responsive, sécurisé, hébergé, accompagné et pensé pour renforcer l’image professionnelle de KEOLIS tout en générant davantage de demandes.
+        </p>
+      </div>
+    </div>
+
+    <div class="offer-hero-site">
+      <article class="offer-price-big reveal parallax-card">
+        <small>Nouvelle offre</small>
+        <h3>Site vitrine 5 pages.</h3>
+        <span class="price-site">2 500€ <span>HT</span></span>
+        <p>
+          Une offre tout compris pour disposer d’un site professionnel, clair, visible et exploitable rapidement.
+        </p>
+      </article>
+
+      <div class="included-list">
+        <div class="included-item reveal parallax-card">
+          <small>Inclus</small>
+          <strong>2 ans d’hébergement</strong>
+          <p>Hébergement professionnel inclus pour garantir stabilité, continuité et disponibilité.</p>
+        </div>
+        <div class="included-item reveal parallax-card">
+          <small>Inclus</small>
+          <strong>2h d’assistance</strong>
+          <p>Une équipe disponible après la mise en ligne pour accompagner la prise en main.</p>
+        </div>
+        <div class="included-item reveal parallax-card">
+          <small>Inclus</small>
+          <strong>1h de formation à distance</strong>
+          <p>Un temps de formation pour rendre KEOLIS autonome dans l’utilisation de son site.</p>
+        </div>
+        <div class="included-item reveal parallax-card">
+          <small>Bonus média</small>
+          <strong>1 semaine offerte sur L’Indépendant</strong>
+          <p>Couplage offert dans les pages annonces de L’Indépendant des Pyrénées-Orientales, valeur 1 470€ HT.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="responsive-site">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">06 — Responsive mobile</div>
+      <div>
+        <h2>Un site pensé pour les usages mobiles.</h2>
+        <p class="lead">
+          Aujourd’hui, 37,4 millions de Français accèdent à Internet chaque jour avec leur mobile. Le site doit donc rester fluide, lisible, rapide et simple d’utilisation sur smartphone, notamment pour consulter les services, appeler ou envoyer une demande.
+        </p>
+      </div>
+    </div>
+
+    <div class="optimisation-grid">
+      <article class="optimisation-card reveal parallax-card">
+        <small>Mobile first</small>
+        <h3>Une lecture claire sur smartphone</h3>
+        <p>Les informations principales doivent rester visibles et faciles à comprendre, même sur petit écran.</p>
+      </article>
+      <article class="optimisation-card reveal parallax-card dark">
+        <small>Contact rapide</small>
+        <h3>Des actions accessibles</h3>
+        <p>Appels, formulaires et demandes doivent être accessibles rapidement depuis mobile.</p>
+      </article>
+      <article class="optimisation-card reveal parallax-card">
+        <small>Confort</small>
+        <h3>Une navigation fluide</h3>
+        <p>Le parcours doit être simple, rassurant et adapté aux comportements des utilisateurs mobiles.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="seo-site">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">07 — SEO & performances</div>
+      <div>
+        <h2>Améliorer les performances et le référencement naturel.</h2>
+        <p class="lead">
+          Le site doit respecter les dernières normes SEO imposées par Google afin de renforcer sa visibilité naturelle. Le référencement naturel complète Google Ads : il installe une présence durable et améliore la capacité du site à être trouvé dans le temps.
+        </p>
+      </div>
+    </div>
+
+    <div class="seo-grid">
+      <article class="seo-card reveal parallax-card">
+        <small>Référencement naturel</small>
+        <h3>Respecter les normes SEO Google</h3>
+        <p>Structure des pages, contenus, hiérarchie et performance doivent être pensés pour favoriser la visibilité sur les moteurs de recherche.</p>
+      </article>
+
+      <article class="seo-card reveal parallax-card dark">
+        <small>Statistiques</small>
+        <h3>Analyser la performance du site</h3>
+        <p>Les modules de statistiques permettent de suivre la fréquentation, les comportements et les actions générées.</p>
+      </article>
+
+      <article class="seo-card reveal parallax-card">
+        <small>Sécurité formulaire</small>
+        <h3>Captcha anti-spam</h3>
+        <p>Le module Captcha-AntiSpam sécurise les formulaires et limite les sollicitations indésirables.</p>
+      </article>
+
+      <article class="seo-card reveal parallax-card">
+        <small>Visibilité durable</small>
+        <h3>Compléter Google Ads</h3>
+        <p>Google Ads apporte du trafic immédiat ; le SEO permet de construire une présence plus durable dans le temps.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="hebergement-securite">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">08 — Hébergement & sécurité</div>
+      <div>
+        <h2>Un site stable, sécurisé et suivi.</h2>
+        <p class="lead">
+          L’offre inclut un hébergement professionnel sur serveur dédié puissant, disponible à 100 %, avec monitoring, mises à jour et sauvegarde journalière du site et de ses bases de données.
+        </p>
+      </div>
+    </div>
+
+    <div class="refonte-detail-grid">
+      <article class="detail-card reveal parallax-card dark">
+        <small>Hébergement</small>
+        <h3>Serveur dédié puissant</h3>
+        <p>Un hébergement professionnel pensé pour assurer disponibilité et stabilité du site.</p>
+      </article>
+
+      <article class="detail-card reveal parallax-card">
+        <small>Sécurité</small>
+        <h3>Anti-intrusion</h3>
+        <p>Un environnement sécurisé pour protéger le site et limiter les risques techniques.</p>
+      </article>
+
+      <article class="detail-card reveal parallax-card">
+        <small>Suivi technique</small>
+        <h3>Monitoring & mises à jour</h3>
+        <p>Un suivi régulier pour maintenir le site dans de bonnes conditions de fonctionnement.</p>
+      </article>
+
+      <article class="detail-card reveal parallax-card">
+        <small>Sauvegarde</small>
+        <h3>Sauvegarde journalière</h3>
+        <p>Sauvegarde quotidienne du site et de ses bases de données sur 14 jours.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="design-accompagnement">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">09 — Design & accompagnement</div>
+      <div>
+        <h2>Un design personnalisé, avec accompagnement inclus.</h2>
+        <p class="lead">
+          Le site n’est pas seulement un support technique : c’est aussi un outil d’image. Le design doit être personnalisé, unique et aligné avec l’identité de KEOLIS, tout en restant simple à prendre en main grâce à la formation et à l’assistance incluses.
+        </p>
+      </div>
+    </div>
+
+    <div class="progressive-grid">
+      <article class="progressive-card dark reveal parallax-card">
+        <h3>Design personnalisé</h3>
+        <p>
+          Un design unique, adapté à l’identité de KEOLIS, pour renforcer l’image professionnelle, la crédibilité et la cohérence de marque.
+        </p>
+        <ul>
+          <li>Identité visuelle respectée.</li>
+          <li>Image plus professionnelle.</li>
+          <li>Lecture claire des services.</li>
+          <li>Site vitrine cohérent et rassurant.</li>
+        </ul>
+      </article>
+
+      <article class="progressive-card reveal parallax-card">
+        <h3>Formation & assistance</h3>
+        <p>
+          Le site est livré avec un accompagnement concret : 1h de formation à distance et 2h d’assistance pour guider KEOLIS après la mise en ligne.
+        </p>
+        <ul>
+          <li>1h de formation incluse.</li>
+          <li>2h d’assistance incluses.</li>
+          <li>Accompagnement après mise en ligne.</li>
+          <li>Autonomie progressive.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="site-business">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">10 — Site = outil business</div>
+      <div>
+        <h2>Un site vitrine pensé pour la visibilité, l’image et les demandes.</h2>
+        <p class="lead">
+          Le site vitrine doit permettre à KEOLIS d’être mieux visible, plus crédible et plus facilement contacté. Relié aux campagnes Google Ads, il devient le point d’arrivée du trafic et le point de départ des demandes concrètes.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow reveal parallax-flow">
+      <div class="website-flow-grid">
+        <div class="website-flow-item"><span>01</span><strong>Visibilité</strong><p>Être présent lorsque l’utilisateur recherche une solution.</p></div>
+        <div class="website-flow-item"><span>02</span><strong>Trafic</strong><p>Faire venir les bons visiteurs grâce aux campagnes.</p></div>
+        <div class="website-flow-item"><span>03</span><strong>Site vitrine</strong><p>Présenter clairement l’activité et les services.</p></div>
+        <div class="website-flow-item"><span>04</span><strong>Confiance</strong><p>Rassurer grâce au design, aux contenus et à la sécurité.</p></div>
+        <div class="website-flow-item"><span>05</span><strong>Contact</strong><p>Faciliter les appels, formulaires et demandes.</p></div>
+        <div class="website-flow-item"><span>06</span><strong>Conversion</strong><p>Transformer la visite en opportunité commerciale.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="budget-site">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">11 — Offre site vitrine</div>
+      <div>
+        <h2>Site vitrine 5 pages : une offre claire et complète.</h2>
+        <p class="lead">
+          L’offre présentée dans le PowerPoint regroupe la création du site, l’hébergement, l’assistance, la formation et un couplage média offert avec L’Indépendant.
+        </p>
+      </div>
+    </div>
+
+    <div class="site-pricing-grid">
+      <article class="site-price-card dark reveal parallax-card">
+        <small>Nouvelle offre</small>
+        <h3>Site vitrine 5 pages</h3>
+        <div class="price" style="margin-top:24px;">
+          <strong>2 500€</strong>
+          <span>HT</span>
+        </div>
+        <p>Au lieu de 2 990€ HT.</p>
+      </article>
+
+      <article class="site-price-card reveal parallax-card">
+        <small>Inclus dans l’offre</small>
+        <div class="site-price-line"><span>2 ans d’hébergement</span><b>Inclus</b></div>
+        <div class="site-price-line"><span>2h d’assistance après mise en ligne</span><b>Inclus</b></div>
+        <div class="site-price-line"><span>1h de formation à distance</span><b>Inclus</b></div>
+        <div class="site-price-line"><span>1 semaine offerte dans les pages annonces de L’Indépendant</span><b>Valeur 1 470€ HT</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tracking">
+
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">12 — Tracking premium</div>
+      <div>
+        <h2>Mesurer les actions qui comptent vraiment.</h2>
+        <p class="lead">
+          Le tracking permet de relier les campagnes et le site Internet : comprendre combien de personnes arrivent grâce à Google Ads, ce qu’elles font sur le site, combien appellent, combien remplissent un formulaire et quelles actions génèrent de vraies opportunités.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow reveal parallax-flow">
+      <div class="flow-grid">
+        <div class="flow-item"><span>01</span><strong>GTM</strong><p>Installation de Google Tag Manager pour structurer le suivi.</p></div>
+        <div class="flow-item"><span>02</span><strong>Analytics</strong><p>Mise en place d’un outil Analytics pour analyser le trafic.</p></div>
+        <div class="flow-item"><span>03</span><strong>Plan de taggage</strong><p>Définition des événements à suivre sur le site.</p></div>
+        <div class="flow-item"><span>04</span><strong>Actions</strong><p>Suivi des boutons, pages, formulaires et prises de rendez-vous.</p></div>
+        <div class="flow-item"><span>05</span><strong>Conversions</strong><p>Tests et validation pour fiabiliser les données.</p></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card reveal parallax-card">
+        <small>Formulaires</small>
+        <h3>Combien de demandes ?</h3>
+        <p>Mesurer le nombre de formulaires envoyés grâce à Google Ads.</p>
+      </article>
+      <article class="card reveal parallax-card">
+        <small>Appels</small>
+        <h3>Combien d’appels ?</h3>
+        <p>Comprendre combien de personnes appellent après avoir cliqué sur une annonce.</p>
+      </article>
+      <article class="card reveal parallax-card">
+        <small>Trafic</small>
+        <h3>Que font les visiteurs ?</h3>
+        <p>Analyser les utilisateurs arrivés via Google Ads et leur comportement sur le site.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="budget">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">13 — Enveloppe budgétaire</div>
+      <div>
+        <h2>Un plan digital clair, concentré sur trois mois.</h2>
+        <p class="lead">
+          L’enveloppe budgétaire digitale intègre la campagne Google Search avec option Display, les frais de set-up et le tracking. Elle vient en complément de l’offre site vitrine 5 pages présentée plus haut.
+        </p>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <article class="price-card reveal parallax-card">
+        <small>Détails de la prestation</small>
+        <div class="budget-line"><span>Levier : Google Search option Display — 3 mois</span><b>1 950€ HT</b></div>
+        <div class="budget-line"><span>Frais annexes : set-up + tracking boutons / formulaires</span><b>650€ HT</b></div>
+      </article>
+
+      <article class="price-card total reveal parallax-card">
+        <small>Total</small>
+        <div class="price">
+          <strong>2 600€</strong>
+          <span>HT</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <div class="container">
+    <div class="final-card reveal">
+      <h2>Partout, pour tous, avec un temps d’avance.</h2>
+      <p>
+        Cette recommandation s’inscrit dans une logique d’accessibilité, de performance et d’accompagnement. Un modèle hybride, mêlant création d’un site vitrine responsive, hébergement sécurisé, SEO, accompagnement, Google Ads, tracking et visibilité média, pour transformer l’attention en trafic qualifié puis en demandes concrètes.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">KEOLIS · Accompagnement en communication ·  · evelyne.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  gsap.from("nav", { y:-20, opacity:0, duration:1, ease:"power3.out" });
+
+  gsap.from(".hero-grid > *", {
+    y:44, opacity:0, duration:1, stagger:.15, ease:"power3.out"
+  });
+
+  gsap.to(".accent", {
+    y:-8, duration:1.6, repeat:-1, yoyo:true, ease:"sine.inOut"
+  });
+
+  gsap.utils.toArray(".reveal,.card,.strategy-card,.price-card,.timeline-card,.project-card,.stat-card").forEach(el => {
+    gsap.from(el, {
+      scrollTrigger:{ trigger:el, start:"top 84%" },
+      y:44, opacity:0, duration:.85, ease:"power3.out"
+    });
+  });
+
+  const glow = document.querySelector(".cursor-glow");
+  window.addEventListener("mousemove", e => {
+    gsap.to(glow, { x:e.clientX, y:e.clientY, duration:.7, ease:"power2.out" });
+  });
+
+  gsap.utils.toArray(".parallax-card").forEach((card, i) => {
+    gsap.to(card, {
+      y:(i % 2 === 0 ? -24 : -16),
+      ease:"none",
+      scrollTrigger:{ trigger:card, start:"top bottom", end:"bottom top", scrub:1.2 }
+    });
+
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) / 22;
+      const y = (e.clientY - rect.top - rect.height / 2) / 22;
+      gsap.to(card, { rotateY:x, rotateX:-y, transformPerspective:1200, duration:.45, ease:"power2.out" });
+    });
+
+    card.addEventListener("mouseleave", () => {
+      gsap.to(card, { rotateY:0, rotateX:0, duration:.6, ease:"power3.out" });
+    });
+  });
+
+  gsap.to(".parallax-flow", {
+    y:-38,
+    ease:"none",
+    scrollTrigger:{ trigger:".parallax-flow", start:"top bottom", end:"bottom top", scrub:1.5 }
+  });
+
+  gsap.to(".orb-1", { y:-120, x:60, scrollTrigger:{ scrub:1.8 } });
+  gsap.to(".orb-2", { y:140, x:-80, scrollTrigger:{ scrub:2 } });
+  gsap.to(".orb-3", { y:-90, x:40, scrollTrigger:{ scrub:1.4 } });
+  gsap.to(".hero-panel", { y:-35, scrollTrigger:{ trigger:"header", start:"top top", end:"bottom top", scrub:1.4 } });
+}
+</script>
+</body>
+</html>
